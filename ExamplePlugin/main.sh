@@ -3,10 +3,10 @@
 # schema: 1
 # id: ExamplePlugin
 # title: 示例插件（功能演示）
-# description: 演示 Finder Wand 插件支持的全部菜单协议能力，可作为开发新插件的模板
+# description: 演示 Finder Wand 插件支持的全部菜单协议能力与用法
 # iconUrl: icon.png
 # previewUrl: preview.png
-# tags: [Template, Example]
+# tags: [Example]
 # version: 1.0.0
 # author: AndyM129
 # authorUrl: https://github.com/AndyM129
@@ -14,8 +14,8 @@
 # enabled: true
 # ---
 #
-# 这是 Finder Wand 的示例/模板插件，覆盖当前支持的全部菜单协议能力。
-# 使用说明与协议详解见同目录 README.md。
+# 这是 Finder Wand 的示例插件，覆盖当前支持的全部菜单协议能力。
+# 使用说明与协议详解见同目录 README.md；若要开发新插件，建议从 TemplatePlugin 起步。
 #
 # 运行环境（由主 App 传入）：
 #   $1            当前所在目录
@@ -67,5 +67,5 @@ fi
 
 # ===== 错误可视化演示（默认关闭）=====
 # 取消下面这行注释：脚本以非 0 退出，菜单会追加一条不可点击的
-# 「⚠️ TemplatePlugin（执行失败，退出码 N）」提示项。
+# 「⚠️ ExamplePlugin（执行失败，退出码 N）」提示项。
 # exit 3

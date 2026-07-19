@@ -19,6 +19,6 @@
 # 运行环境（由主 App 传入）：$1 当前目录，$2.. 选中项；
 # FW_CURRENT_DIR / FW_SELECTED_PATHS / FW_PLUGIN_DIR。
 
-echo "FinderWand 示例插件 | sfimage=wand.and.stars"
+echo "我的插件 | sfimage=wand.and.stars"
 echo "--示例：后台执行 echo | bash=/bin/echo param0=hello sfimage=play.fill"
 echo "--示例：打开主页 | href=https://github.com/AndyM129/FinderWand sfimage=safari"
