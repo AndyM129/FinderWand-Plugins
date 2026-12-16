@@ -30,7 +30,7 @@ echo "在终端打开（上下分屏） | terminal=true split=vertical sfimage=a
 - `split=vertical`（等同 `split=true`）上下分屏，`split=horizontal` 左右分屏；需配合 `terminal=`。
 - 单个菜单项时用 `sfimage=` 不影响点击行为，仅为图标参数写法示例。
 
-调试：在插件目录执行 `FW_ENTRY=toolbar ./main.sh ~/Downloads` 查看输出；执行记录见 `~/.config/FinderWand/run.log`。
+调试：在插件目录执行 `FW_ENTRY=toolbar ./main.sh` 查看输出；执行记录见 `~/.config/FinderWand/logs/` 下的结构化 JSONL 日志。
 
 # 5、作者
 

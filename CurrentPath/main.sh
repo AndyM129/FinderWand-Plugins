@@ -1,23 +1,23 @@
 #!/bin/bash
 # ---
-# schema: 1
+# schema: 2
 # id: CurrentPath
 # title: 当前路径
 # description: 提供基于当前路径的 复制路径、在 iTerm、VSCode、Comate、Sublime Text 中打开等操作
 # iconUrl: icon.png
 # previewUrl: preview.png
 # tags: [Develop, Productivity, Utility]
-# version: 1.0.0
+# version: 2.0.0
 # author: AndyM129
 # authorUrl: https://github.com/AndyM129
-# minAppVersion: 1.0.0
+# minAppVersion: 2.0.0
 # enabled: true
 # ---
 #
 # 使用说明见同目录 README.md；输出协议参考项目文档 DESIGN.md。
 #
-# 运行环境（由主 App 传入）：$1 当前目录，$2.. 选中项；
-# FW_CURRENT_DIR / FW_SELECTED_PATHS / FW_PLUGIN_DIR。
+# 契约 v2：上下文由 FW_CONTEXT_FILE（结构化 JSON）承载，宿主不注入位置参数；
+# 工作目录为 context.cwd；常用标量见 FW_* 便利视图（FW_TARGET_DIR / FW_FIRST_PATH / FW_ENTRY / FW_PLUGIN_DIR 等）。
 
 ############################# ↓↓↓ 操作封装（不参与菜单渲染，$1 为当前目录）↓↓↓ #############################
 # FinderWand 菜单解析会剥离引号且不经过 shell，内联 `printf | pbcopy` 等命令会因转义/管道失效。
@@ -37,7 +37,7 @@ open_in_sublime() { /usr/bin/open -a "Sublime Text" "$1"; }
 open_in_typora() { /usr/bin/open -a Typora "$1"; }
 
 # 参数分发：被菜单项带 --action 回调时，若操作名是已定义函数则执行并退出。
-# 新增操作只需定义同名函数，无需维护分发列表。渲染时首参是当前目录，不会命中。
+# 新增操作只需定义同名函数，无需维护分发列表。渲染时宿主不注入位置参数，不会命中。
 if [ "$1" = "--action" ]; then
   action="$2"
   shift 2
@@ -51,8 +51,7 @@ fi
 
 ############################# ↓↓↓ 无 --action 时正常渲染菜单 ↓↓↓ #############################
 
-# 当前目录：优先取环境变量，回退到第一个入参
-dir="${FW_CURRENT_DIR:-$1}"
+dir="$PWD"
 
 # 本脚本绝对路径：菜单项回调时作为可执行文件
 SELF="${FW_PLUGIN_DIR:+${FW_PLUGIN_DIR}/main.sh}"

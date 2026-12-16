@@ -17,7 +17,7 @@ FinderWand-Plugins 是 [Finder Wand](https://github.com/AndyM129/FinderWand) 的
 - `CurrentPath`：基于当前目录复制路径、用常用编辑器或终端打开。
 - `ExamplePlugin`：示例插件，集中演示菜单协议的全部能力与用法（多级菜单、分隔线、图标、后台/终端执行、打开链接、条件显示等）。
 - `TemplatePlugin`：模板插件，作为开发新插件的起点，复制后修改元信息与菜单逻辑即可。
-- `TerminalHere`：工具栏按钮示例，打开终端并与 Finder 上下分屏（需 FinderWand v1.6.0+）。
+- `TerminalHere`：工具栏按钮示例，打开终端并与 Finder 上下分屏（需 FinderWand v2.0.0+）。
 
 # 4、插件结构
 
@@ -41,7 +41,7 @@ FinderWand-Plugins 是 [Finder Wand](https://github.com/AndyM129/FinderWand) 的
 ```bash
 #!/bin/bash
 # ---
-# schema: 1
+# schema: 2
 # id: my-plugin
 # title: 我的插件
 # description: 一句话简介
@@ -51,11 +51,12 @@ FinderWand-Plugins 是 [Finder Wand](https://github.com/AndyM129/FinderWand) 的
 # version: 1.0.0
 # author: your-name
 # authorUrl: https://github.com/your-name
-# minAppVersion: 1.0.0
+# minAppVersion: 2.0.0
 # enabled: true
 # ---
 ```
 
+- `schema`：**必填 `2`**，契约版本；未声明或为 `1` 的 v1 插件会被宿主明确拒绝并提示升级。
 - `iconUrl` / `previewUrl` 支持网络图（`http(s)://`）或插件文件夹内相对图。
 - `minAppVersion`：安装所需最低 Finder Wand 版本，过低会被拒绝安装。
 - `enabled`：仅显式为 `false` 时不加载，缺省视为启用。
@@ -66,7 +67,9 @@ FinderWand-Plugins 是 [Finder Wand](https://github.com/AndyM129/FinderWand) 的
 
 - 每个非空行是一个菜单项；前导 `--` 对表示层级（无前缀一级、`--` 二级，依此类推）；纯 `-`（不少于 3 个）为分隔线。
 - 标题与参数以 ` | ` 分隔，参数 `key=value`：`bash=` 配合 `paramN=`（后台执行）、`terminal=true`（终端运行）、`href=`（打开链接）、`disabled=true`（置灰）、`sfimage=`（SF Symbol 图标）。
-- 运行时可用 `$1`（当前目录）、`$2..`（选中项），以及环境变量 `FW_CURRENT_DIR`、`FW_SELECTED_PATHS`、`FW_PLUGIN_DIR`。
+- **运行环境（契约 v2）**：结构化上下文写在 `FW_CONTEXT_FILE` 指向的 JSON 文件里（`schema` / `phase` / `menuKind` / `target` / `selected` / `cwd` / `plugin` / `app` 等字段）。宿主不注入位置参数，位置参数留给插件自定义用途；工作目录已设为 `context.cwd`（`targetDir` → `windowDir` → home，绝不为空）。
+- 常用标量由 `FW_*` 便利视图给出：`FW_ENTRY`、`FW_PHASE`、`FW_MENU_KIND`、`FW_TARGET_PATH`、`FW_TARGET_DIR`、`FW_FIRST_PATH`、`FW_SELECTED_COUNT`、`FW_REQUEST_ID`、`FW_PLUGIN_DIR`、`FW_APP_VERSION`、`FW_APPEARANCE` 等（缺失或可空时为空串）。**不提供有损的多路径环境变量**，多选一律读 JSON 的 `selected` 数组；`TemplatePlugin/main.sh` 的 `fw_selected_paths()` 演示了用 `jq -j` 输出 NUL 分隔的无损读法，无 jq 时回退 `python3`。
+- 运行日志位于 `~/.config/FinderWand/logs/run-YYYY-MM-DD.001.jsonl`（每行一个 JSON 对象，1 MiB 分段、保留 7 天），可用 `jq -c` 逐行查看。
 
 完整可运行示例见 `ExamplePlugin`。
 

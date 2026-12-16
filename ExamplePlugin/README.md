@@ -34,7 +34,8 @@ Finder Wand 的示例插件，集中演示插件支持的全部菜单协议能�
 脚本运行时可用：
 
 - 位置参数：`$1` 为当前所在目录，`$2..$n` 为选中的文件路径。
-- 环境变量：`FW_CURRENT_DIR`（当前目录）、`FW_SELECTED_PATHS`（选中项，每行一个）、`FW_PLUGIN_DIR`（本插件所在目录，可用于引用插件自带资源）。
+- 契约 v2：结构化上下文在 `FW_CONTEXT_FILE` 指向的 JSON 文件里，宿主不注入位置参数；工作目录为 `context.cwd`。
+- `FW_*` 便利视图：`FW_ENTRY` / `FW_PHASE` / `FW_MENU_KIND` / `FW_TARGET_PATH` / `FW_TARGET_DIR` / `FW_FIRST_PATH` / `FW_SELECTED_COUNT` / `FW_PLUGIN_DIR` / `FW_APP_VERSION` 等；多选一律读 JSON 的 `selected` 数组。
 
 # 5、元信息字段
 

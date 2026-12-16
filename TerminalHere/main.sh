@@ -1,14 +1,14 @@
 #!/bin/bash
 # ---
-# schema: 1
+# schema: 2
 # id: TerminalHere
 # title: 终端分屏
 # description: Finder 工具栏按钮：打开终端并 cd 到当前 Finder 目录，与 Finder 窗口上下等分屏幕
 # tags: [Develop, Productivity]
-# version: 1.0.0
+# version: 2.0.0
 # author: AndyM129
 # authorUrl: https://github.com/AndyM129
-# minAppVersion: 1.6.0
+# minAppVersion: 2.0.0
 # entries: [toolbar]
 # toolbarIcon: sf:apple.terminal
 # enabled: true
