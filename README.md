@@ -14,8 +14,10 @@ FinderWand-Plugins 是 [Finder Wand](https://github.com/AndyM129/FinderWand) 的
 
 # 3、现有插件
 
+- `CurrentPath`：基于当前目录复制路径、用常用编辑器或终端打开。
 - `ExamplePlugin`：示例插件，集中演示菜单协议的全部能力与用法（多级菜单、分隔线、图标、后台/终端执行、打开链接、条件显示等）。
 - `TemplatePlugin`：模板插件，作为开发新插件的起点，复制后修改元信息与菜单逻辑即可。
+- `TerminalHere`：工具栏按钮示例，打开终端并与 Finder 上下分屏（需 FinderWand v1.6.0+）。
 
 # 4、插件结构
 
